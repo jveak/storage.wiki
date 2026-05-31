@@ -26,3 +26,23 @@ We can increase #user to have a portion of other cases, but the ratio is still v
 e.g., in Matt's json file with #user=200 the probability distribution is 85%/12%/4%  (far from default setting 15%/35%/50%.)
 
 <img width="466" height="125" alt="image" src="https://github.com/user-attachments/assets/31ba2be5-b715-4019-b201-38fff61d4f15" />
+<img width="258" height="220" alt="image" src="https://github.com/user-attachments/assets/3ebdfc71-08f3-424d-a1c4-ff6311843612" />
+As a result, I think we don't need three types of requests  to show the advantages of  two tier drive
+just to have two requests (interactive and batch) by change both interactive_probability and responsive_threshold,
+<img width="810" height="307" alt="image" src="https://github.com/user-attachments/assets/0bc34993-cb60-4f86-8e7b-07e03d03c85d" />
+However, as the discussion  this afternoon with IBM team, they suggest focusing on the first story in MLPerf, then we talk about the second one. 
+
+I think that is not a bad idea, and from now on we won't change decode batch size from 32 to 1024 anymore to avoid the repeated read. 
+
+In other words, we don't change anything in the MLPerf Benchmark, the only change is the following request type:
+
+We can have similar result by adjusting the interactive request to:
+1. context length:16384-32768
+2. generated token: 128-256 (or maybe smaller)
+
+and only having one request type for the first story (no responsive and batch)
+
+Radu and we will setup the experiment details later on, and we will focus on it next week. and let's discuss the experiment setup formally next Monday.
+
+
+
