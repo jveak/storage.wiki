@@ -1,5 +1,77 @@
 
-<img width="190" height="34" alt="image" src="https://github.com/user-attachments/assets/5d562aae-1b12-47b8-bd7f-af66b07ca259" />
+https://app.box.com/folder/386000500112?s=jvjasx3jr9tq6fwux1kgr7gtlpg7pnfq
+
+
+Specific Goal: We have confidence to finish the single device experiments (including LMCache and MLPerf benchmarks) in early June. We will dry run our FMS presentations at Theme-1 JDP meeting on 6/9. Then, we will extend our works to array/RAID levels and discuss the cluster-level benefit via Opal simulator/Scale DAT. The deadline of draft FMS slide is 7/3. 
+=================================================================
+To avoid confusion, the following content about MLPerf storylines are shown in black text, and LMCache storylines are highlighted in green. 
+
+
+
+06/01 [Radu] First MLPerf benchmarks
+-	I have uploaded two experimental proposals in Theme 1 / workloads ... / KV cache ... / experiments. Each experiment has a detailed overview (.md file in each experiment directory):
+1.	Workload 1, uniform_kvc_reuse: a benchmark designed to capture uniform KV cache reuse across stateless (single turn) requests. 
+	The input and output lengths are fixed, as well as the reuse percentage of the input (e.g., 80%). 
+	The non-shared input and outputs are always persisted to storage.
+	The storage capacity limits the size of the KV caches that can be stored. Once the capacity is exceeded, KV caches are evicted, leading to costly re-computation and re-writes. 
+	The KV cache working set is proportional with the number of users.
+2.	Workload 2, agentic_kvc_reuse: a benchmark design to capture skewed KV cache reuse for agentic workloads: 
+	All requests are stateful (multi-turn) and reuse the previously recomputed KV caches. Each turn appends a fixed number of new input tokens and generates a fixed number of output tokens. 
+	Similar to the previous experiment, limited KV cache storage capacity leads to evictions which in turn triggers cascading re-computation (an eviction for turn 1, leads to re-computation of all previous KV caches).
+	This workload is more complex but shows skewed KV cache accesses: KV caches in early turns are “hotter” since they get reused by all LLM requests in the chain.
+-	There is a first implementation of the two proposals. I have pushed the changes to a new git repository in the jdp-theme1 shared github organization: https://github.com/jdp-theme1/mlperf-kvc-fms  . Julien, KunChi, Amber, etc should already have access. We can discuss if there is a better way to share code.
+-	I am uploading to Box a first set of results for the two benchmarks to give an idea of the behavior of the system and the analysis required.
+
+
+Dear Matt, 
+I use Claude.ai to modify MLPerf benchmark for the 懲罰機制:
+
+Prompt: when cache missses, does the benchmark counts the additional prefill comutation and additional prefill write?
+
+Claude.ai: The benchmark does NOT simulate the actual GPU prefill computation when a cache miss occurs. It only counts:
+✓ The initial prefill write (Step 3)
+✓ The additional prefill write on cache miss (Step 5)
+✗ The GPU computation time to regenerate KV cache
+...
+
+To include recomputation, you'd need to add:
+
+if location is None and not self.decode_only:
+    # Add GPU prefill computation time
+    prefill_compute_latency = request.context_tokens * PREFILL_TIME_PER_TOKEN
+    storage_latency += prefill_compute_latency
+Would you like me to add this?
+
+Prompt-2: Yes
+
+Claude.ai: AI-CODING...
+
+Summary of Changes
+1. config.yaml - Added prefill timing config
+
+prefill_timing:
+  none: 0.0
+  fast: 0.0005      # 0.5ms/token
+  realistic: 0.002  # 2ms/token
+2. cli.py - Added --prefill-mode flag
+
+--prefill-mode {none|fast|realistic}
+3. benchmark.py - Added prefill computation to cache miss handler
+When a cache miss occurs during decode:
+
+Compute KV cache (context_tokens × prefill_time_per_token)
+Sleep for computation time
+Write recomputed KV cache to storage 
+
+Prompt-3: When I run the code, it has a error and I ask AI to fix it, claude.ai adding a short code in config.py
+
+Edit config.py
+
+Adding 'prefill_timing': {
+            'none': (int, float),
+            'fast': (int, float),
+            'realistic': (int, float),
+        },
 
 
 
