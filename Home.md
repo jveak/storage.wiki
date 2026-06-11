@@ -47,4 +47,6 @@ delete dg raid5_nvme_journal_test → SPDK 刪除 RAID bdev，但 superblock 留
 create dg raid5_nvme_flags_test --superblock → SPDK 看到磁碟上已有 superblock，無法建立新的 → 失敗
 確認根據：test 14 中 create dg raid5_nvme_test（無 superblock flag）和 create dg raid5f_nvme_test（無 superblock flag）都 PASS，表示 SPDK 預設 superblock=false，磁碟是乾淨的。只有 --journal 強制寫入 superblock，導致後續 --superblock flag DG 失敗。
 
-結論：真實情境。 任何使用者建立一個有 journal 的 RAID、刪掉後想用同一批磁碟建立另一個 superblock DG，都會碰到這個問題，根本原因是 bdev_raid_delete 沒有清除磁碟上的 superblock。
+結論：真實情境。 任何使用者建立一個有 journal 的 RAID、刪掉後想用同一批磁碟建立另一個 superblock DG，都會碰到這個問題，根本原因是 bdev_raid_delete 沒有清除磁碟上的 superbloc
+[test.zip](https://github.com/user-attachments/files/28825488/test.zip)
+k。
