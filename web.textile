@@ -1,25 +1,5 @@
 <img width="1822" height="999" alt="image" src="https://github.com/user-attachments/assets/dd3a7b61-c6c3-44cb-8ae9-03b47c535c65" />
-Test enviroment:
-IP: 172.17.236.204 AMD server
-All my scripts and results are in this server
 
-Test Single dualtier's performance tier ssd by fio
-<img width="729" height="418" alt="image" src="https://github.com/user-attachments/assets/d20e0687-19e2-45af-9449-092f868d603a" />
-
-Description: Analysis single performance tier performance
-Test tool: FIO (/root/fio/)
-Fio scripts: (/root/fio/randwrite_SN850_precon.fio)
-<img width="265" height="428" alt="image" src="https://github.com/user-attachments/assets/96fb37b1-0666-40ee-a2ec-f19e4e619ad8" />
-
-Result file: Then we can get the log file of single job
-Ex: 
-Pasre file: (/root/fio/tools/fio_iops_plot.py) 
-<img width="684" height="253" alt="image" src="https://github.com/user-attachments/assets/a1396fd9-34bc-46cb-b836-5551b2e7ddf3" />
-
-Command: 
-I use 8 cores (jobs), and 20 seconds per point
-<img width="641" height="24" alt="image" src="https://github.com/user-attachments/assets/0a469e2c-9893-4c9b-8da2-54adddac36bc" />
-The path is the output log file
 Dualtier performance analysis
 There are three types of disks
 
