@@ -13,3 +13,4 @@
 Improved result parsing and visualization.
 Enhanced real-time monitoring accuracy.
 Added offline dashboard support.
+- Installed SaltStack clients on existing System Network VMs
