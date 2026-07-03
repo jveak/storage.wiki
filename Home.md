@@ -1,12 +1,10 @@
-![MXRAID5 with Dualtier AFA demo scriptes - XWiki zip 001](https://github.com/user-attachments/assets/92fd8351-95c5-4409-82da-6b7ecd731aed)
-![MXRAID5 with Dualtier AFA demo scriptes - XWiki zip 002](https://github.com/user-attachments/assets/e43efa39-4fca-4c22-bae9-5d96107d93d0)
-![MXRAID5 with Dualtier AFA demo scriptes - XWiki zip 003](https://github.com/user-attachments/assets/99d19f5d-9572-44f9-9223-e37073c9fdc4)
-![MXRAID5 with Dualtier AFA demo scriptes - XWiki zip 004](https://github.com/user-attachments/assets/b491810d-0356-4b5e-886e-9dee88bf9f32)
-![MXRAID5 with Dualtier AFA demo scriptes - XWiki zip 005](https://github.com/user-attachments/assets/2800d616-6ced-4e16-80fa-8e2a4fe3126c)
-![MXRAID5 with Dualtier AFA demo scriptes - XWiki zip 006](https://github.com/user-attachments/assets/8f6ec1aa-51ca-42a5-ad79-38acfd6e85c1)
-![MXRAID5 with Dualtier AFA demo scriptes - XWiki zip 007](https://github.com/user-attachments/assets/70d849e4-13ae-49ec-977e-1b88ab621d96)
-![MXRAID5 with Dualtier AFA demo scriptes - XWiki zip 008](https://github.com/user-attachments/assets/764e4753-2f4f-4efc-a889-3f0c0ee9e0bd)
-![MXRAID5 with Dualtier AFA demo scriptes - XWiki zip 009](https://github.com/user-attachments/assets/b575aa18-db43-4f75-872b-553c0af0e317)
-![MXRAID5 with Dualtier AFA demo scriptes - XWiki zip 010](https://github.com/user-attachments/assets/351022de-41ef-472a-98a8-91494ce78472)
-![MXRAID5 with Dualtier AFA demo scriptes - XWiki zip 011](https://github.com/user-attachments/assets/1ce48572-b081-4f3c-bcac-3dcfd2a6e1d5)
-![MXRAID5 with Dualtier AFA demo scriptes - XWiki zip 012](https://github.com/user-attachments/assets/6b6ae732-addb-40cf-9815-04d219bef5d3)
+
+  本周工作总结
+
+  - 完善 demo 默认数据、skew 控制、测试时长选择、chunk size 配置和 API matrix 默认结果更新。
+  - 对齐 MXRAID5/bdevperf 测试脚本到 PDF 流程，增强 shutdown/signal 处理。
+  - 修复 result cache 对 chunk-size-only 结果的匹配问题。
+  - 改进远端结果解析：保留 raw chart samples、解析 flash ops、支持 SPDK latency histogram，修复 LAT 曲线都一样的问题。
+  - 实时数据侧改为 1 秒 iostat 采样，并增加 5 秒滑动平均，让实时图表更接近测试完成后的平滑效果。
+  - 打包 ECharts 到本地，支持离线使用。
+  - 最新改动：System Arch 现在由运行时 /root/willy_spdk/fms_demo/test/*.json 决定，不再被仓库模板配置误导。
