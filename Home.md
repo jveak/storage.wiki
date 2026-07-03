@@ -16,3 +16,5 @@ Added offline dashboard support.
 - Installed SaltStack clients on existing System Network VMs
 - 调试chunyao使用SZ的环境做波形分析,done
 - 解决yingbo使用HQ CAD 提供的Server登陆异常的问题，done
+- Supported Chunyao with waveform analysis using the SZ environment.
+- Resolved Yingbo's HQ CAD server login issue.
