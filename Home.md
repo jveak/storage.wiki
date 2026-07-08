@@ -7,3 +7,7 @@
   - 第二个 固定 cores 显示不同QD
 3. 数据展示以现在null device来进行修改。不要动到其他页面
 4. 修改完成后启动8002端口供我查看 ，我根据查看的结果告诉你选哪种方案
+
+- 原本的/root/willy_spdk/bdevperf_cont.json => 原本的/root/willy_spdk/bdevperf_8core_cont.json
+- 新增: /root/willy_spdk/bdevperf_4core_cont.json,
+- 最後static raid考慮是不是就先跑20% seq write就好
