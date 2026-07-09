@@ -11,5 +11,9 @@
 - 原本的/root/willy_spdk/bdevperf_cont.json => 原本的/root/willy_spdk/bdevperf_8core_cont.json
 - 新增: /root/willy_spdk/bdevperf_4core_cont.json,
 - 最後static raid考慮是不是就先跑20% seq write就好
-- /root/willy_spdk/mxraid_dynamic/build/examples/bdevperf -c /root/willy_spdk/fms_demo/test/t_SN850_dual5.json -m 0xff -j /root/willy_spdk/fms_demo/test/bdevperf_8core_cont.conf -q 32 -o 16K -w randwrite -F 1.2 -t 300 -l -r /var/tmp/spdk.sock -z
-- /root/willy_spdk/fms_demo/results/20260708-163546-4c4c8dd6/dual_tier_dynamic_randwrite_full/
+- /root/willy_spdk/mxraid_dynamic/build/examples/bdevperf -c /root/willy_spdk/fms_demo/test/t_SN850_dual5.json -m 0xff -j /root/willy_spdk/fms_demo/test/bdevperf_8core_cont.conf -q
+可否把Y-axis的lebel放到側邊去 不要放在左上角?
+4. x-Axis多數都沒有標示
+software performance那一頁
+上方的Queue Depth runtime拿掉
+直接顯示 Read IOPS per Core, Write IOPS per Core.
