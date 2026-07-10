@@ -17,3 +17,21 @@
 software performance那一頁
 上方的Queue Depth runtime拿掉
 直接顯示 Read IOPS per Core, Write IOPS per Core.
+
+ 优化了演示页面。          Improved the demo pages.
+  ────────────────────────  ─────────────────────────────────────
+   更新了故事页内容。        Updated the story slides.
+  ────────────────────────  ─────────────────────────────────────
+   改善了系统架构图。        Improved the architecture view.
+  ────────────────────────  ─────────────────────────────────────
+   新增性能对比视图。        Added performance comparison views.
+  ────────────────────────  ─────────────────────────────────────
+   强化了图表筛选。          Improved chart filtering.
+  ────────────────────────  ─────────────────────────────────────
+   增加了测试脚本。          Added test scripts.
+  ────────────────────────  ─────────────────────────────────────
+   更新了磁盘测试配置。      Updated disk test settings.
+  ────────────────────────  ─────────────────────────────────────
+   修复了测试同步问题。      Fixed test sync issues.
+  ────────────────────────  ─────────────────────────────────────
+   提升了整体演示稳定性。    Improved overall demo stability.
