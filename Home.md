@@ -1,37 +1,29 @@
-1. Performance highlights always compare with TLC RAID. TLC static or TLC dynamic decide by raid config.
-2. Result Summary just show  static or dynamic echarts also. decide by raid config.
+• - 长句： 本周完成 25 次更新，重点提升 FMS 演示系统的展示效果、测试能力和稳定性。
+    短句： 本周完成 25 次更新。
+    Long: Completed 25 updates this week to improve demo quality, testing, and stability.
+    Short: Completed 25 updates.
 
-1. 进行数据收集 null device read blocksize 4k qd[1,2,4,8,16,32,64,128,256] Cores [1,2,4,8,16] 注意 core marsk 排除第一个cpu
-2. 收集到的数据需要展示在web上，目前还在研究怎么展示数据
-  - 第一个 固定 qd 256 在一张图上显示 cores 的表现
-  - 第二个 固定 cores 显示不同QD
-3. 数据展示以现在null device来进行修改。不要动到其他页面
-4. 修改完成后启动8002端口供我查看 ，我根据查看的结果告诉你选哪种方案
+  - 长句： 更新故事页和架构图，让主管更容易理解方案价值。
+    短句： 优化演示内容。
+    Long: Updated story slides and architecture views to make the solution easier to understand.
+    Short: Improved demo content.
 
-- 原本的/root/willy_spdk/bdevperf_cont.json => 原本的/root/willy_spdk/bdevperf_8core_cont.json
-- 新增: /root/willy_spdk/bdevperf_4core_cont.json,
-- 最後static raid考慮是不是就先跑20% seq write就好
-- /root/willy_spdk/mxraid_dynamic/build/examples/bdevperf -c /root/willy_spdk/fms_demo/test/t_SN850_dual5.json -m 0xff -j /root/willy_spdk/fms_demo/test/bdevperf_8core_cont.conf -q
-可否把Y-axis的lebel放到側邊去 不要放在左上角?
-4. x-Axis多數都沒有標示
-software performance那一頁
-上方的Queue Depth runtime拿掉
-直接顯示 Read IOPS per Core, Write IOPS per Core.
+  - 长句： 新增性能对比视图，帮助团队更清楚展示测试结果。
+    短句： 新增性能视图。
+    Long: Added performance comparison views to present test results more clearly.
+    Short: Added performance views.
 
- 优化了演示页面。          Improved the demo pages.
-  ────────────────────────  ─────────────────────────────────────
-   更新了故事页内容。        Updated the story slides.
-  ────────────────────────  ─────────────────────────────────────
-   改善了系统架构图。        Improved the architecture view.
-  ────────────────────────  ─────────────────────────────────────
-   新增性能对比视图。        Added performance comparison views.
-  ────────────────────────  ─────────────────────────────────────
-   强化了图表筛选。          Improved chart filtering.
-  ────────────────────────  ─────────────────────────────────────
-   增加了测试脚本。          Added test scripts.
-  ────────────────────────  ─────────────────────────────────────
-   更新了磁盘测试配置。      Updated disk test settings.
-  ────────────────────────  ─────────────────────────────────────
-   修复了测试同步问题。      Fixed test sync issues.
-  ────────────────────────  ─────────────────────────────────────
-   提升了整体演示稳定性。    Improved overall demo stability.
+  - 长句： 强化图表筛选和控制功能，让演示更容易聚焦重点数据。
+    短句： 强化图表控制。
+    Long: Improved chart controls so demos can focus on key data more easily.
+    Short: Improved chart controls.
+
+  - 长句： 更新测试配置和脚本，减少重复测试的准备时间。
+    短句： 优化测试准备。
+    Long: Updated test settings and scripts to reduce repeated setup work.
+    Short: Improved test setup.
+
+  - 长句： 修复同步和显示问题，降低演示中断的风险。
+    短句： 提升演示稳定性。
+    Long: Fixed sync and display issues to reduce demo interruption risk.
+    Short: Improved demo stability.
